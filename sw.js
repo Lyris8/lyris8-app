@@ -21,12 +21,9 @@ self.addEventListener('fetch', function (e) {
   function keep(res) { if (res && (res.ok || res.type === 'opaque')) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); } return res; }
   if (url.origin === location.origin) {
     // the app itself: newest version when online, saved copy when offline
-    // (if GitHub answers with an error page, the saved copy is used instead)
-    function saved() { return caches.match(req).then(function (m) { return m || caches.match('./index.html'); }); }
-    e.respondWith(fetch(req).then(function (res) {
-      if (!res.ok) return saved().then(function (m) { return m || res; });
-      return keep(res);
-    }).catch(saved));
+    e.respondWith(fetch(req).then(keep).catch(function () {
+      return caches.match(req).then(function (m) { return m || caches.match('./index.html'); });
+    }));
   } else {
     // piano recordings: saved copy first, download only once
     e.respondWith(caches.match(req).then(function (m) { return m || fetch(req).then(keep); }));
