@@ -1,0 +1,30 @@
+// Lyris8 offline helper. Keeps the app's own files, and the piano recordings once they have
+// played, on the phone, so the app also opens without internet.
+var CACHE = 'lyris8-v1';
+var APP_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(APP_FILES); }));
+  self.skipWaiting();
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+  }));
+  self.clients.claim();
+});
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  function keep(res) { if (res && (res.ok || res.type === 'opaque')) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); } return res; }
+  if (url.origin === location.origin) {
+    // the app itself: newest version when online, saved copy when offline
+    e.respondWith(fetch(req).then(keep).catch(function () {
+      return caches.match(req).then(function (m) { return m || caches.match('./index.html'); });
+    }));
+  } else {
+    // piano recordings: saved copy first, download only once
+    e.respondWith(caches.match(req).then(function (m) { return m || fetch(req).then(keep); }));
+  }
+});
