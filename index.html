@@ -179,14 +179,14 @@ body{display:block}
 
 var MOOD_RECS = {
 anxious:    {ids:['petite_fille','clair_de_lune'],msg:'These pieces are slow, calm and flowing. They can help slow your breathing and settle your mind.'},
-sad:        {ids:['moonlight','waltz_amin','beauty_be_me','clair_de_lune'],msg:'These pieces match a sad or tender feeling. You do not need to change how you feel. Just listen or play along.'},
+sad:        {ids:['moonlight','waltz_amin','Believer','clair_de_lune'],msg:'These pieces match a sad or tender feeling. You do not need to change how you feel. Just listen or play along.'},
 tired:      {ids:['petite_fille','clair_de_lune'],msg:'These pieces are gentle and require no energy. Let the music carry you. Just sit and listen.'},
-happy:      {ids:['ode','intel','nice_day','carol_bells'],msg:'These pieces are bright and uplifting. They match a happy, energized feeling and are great to play when you feel good.'},
-focused:    {ids:['petite_fille','intel','waltz_amin'],msg:'These pieces have a flowing, building quality that helps you lock in. Good for concentration and deep focus.'},
+happy:      {ids:['ode','Interstellar','Howl s Moving Castle','carol_bells'],msg:'These pieces are bright and uplifting. They match a happy, energized feeling and are great to play when you feel good.'},
+focused:    {ids:['petite_fille','Interstellar','waltz_amin'],msg:'These pieces have a flowing, building quality that helps you lock in. Good for concentration and deep focus.'},
 stressed:   {ids:['petite_fille','clair_de_lune'],msg:'These pieces are very calm and unhurried. There is no pressure. Start slowly and breathe.'},
-melancholic:{ids:['petite_fille','moonlight','waltz_amin','beauty_be_me','clair_de_lune'],msg:'These pieces are quiet and reflective. They are good for when you want to sit with your feelings or drift into thought.'},
+melancholic:{ids:['petite_fille','moonlight','waltz_amin','Believer','clair_de_lune'],msg:'These pieces are quiet and reflective. They are good for when you want to sit with your feelings or drift into thought.'},
 restless:   {ids:['ode','carol_bells'],msg:'These pieces are energetic and rhythmic. They are good for when you have a lot of energy.'},
-hopeful:    {ids:['intel','ode','petite_fille','waltz_amin','nice_day'],msg:'These pieces carry a sense of warmth, wonder and rising hope. Good for optimism, big dreams, or reflection.'}
+hopeful:    {ids:['Interstellar','ode','petite_fille','waltz_amin','Howl s Moving Castle'],msg:'These pieces carry a sense of warmth, wonder and rising hope. Good for optimism, big dreams, or reflection.'}
 };
 var PIECES = [
 
@@ -203,7 +203,7 @@ od3_1:['C4','D4','D4','C4'],
 od3_2:['B3','A3'],
 leftNotes4:['G3','G3','A3','B3',{n:'A3',d:1.5},{n:'G3',d:0.5},{n:'G3',d:2}],
 xp:45},
-{id:'p_f',composer:'uknown',name:'pifi',mood:'Melancholic',h:false,meter:3,desc:'A gentle, flowing piece. Play softly and let each note ring.',
+{id:'petite_fille_de_la_mer',composer:'Vangelis',name:'Petite fille de la mer',mood:'Melancholic',h:false,meter:3,desc:'A gentle, flowing piece. Play softly and let each note ring.',
 slideOrder:['both1','both2','both3','both4','both5','both6','both7','both8'],
 combinedSlides:{
   both1:{sequence:[{key:'pf1_0',hand:'right'},{key:'pf1_1',hand:'left'},{key:'pf1_2',hand:'right'},{key:'pf1_3',hand:'left'}]},
@@ -249,7 +249,7 @@ pf8_2:['F#4','G#4'],
 pf8_3:['G#3','B3'],
 pf8_4:['E4','G#4','B4','E5'],
 xp:70},
-{id:'intel',composer:'uknown',name:'intel',mood:'Hopeful',h:false,tempo:90,meter:3,desc:'An epic, building theme. Keep a steady pulse and let it grow.',
+{id:'Interstellar',composer:'Hans Zimmer',name:'Interstellar',mood:'Hopeful',h:false,tempo:90,meter:3,desc:'An epic, building theme. Keep a steady pulse and let it grow.',
 slideOrder:['both1','both2','both3','both4','both5','both6','both7','both8','both9','both10','both11','both12','both13','both14','both15','both16','both17'],
 combinedSlides:{both1:{sequence:[{key:'i1_0',hand:'right'}]},
 both2:{sequence:[{key:'i2_0',hand:'right'},{key:'i2_1',hand:'left'},{key:'i2_2',hand:'right'}]},
@@ -464,7 +464,7 @@ m8_2:[{n:'A3',d:3,next:1,f:1}],
 m8_3:[{n:'C#4',d:1,f:2},{n:'E4',d:1,f:4},{n:'D4',d:3,next:1,f:3}],
 m8_4:[{n:'A3',d:0.5,f:1},{n:'F3',d:0.5,f:3},{n:'D3',d:1,f:5}],
 xp:50},
-{id:'nice_day',composer:'Composer unknown',name:'Nice Day',mood:'Hopeful',h:false,meter:3,desc:'A bright, flowing piece in 3 beats per bar. Follow the finger numbers and keep a gentle, even pulse.',
+{id:'Howl s Moving Castle',composer:'Joe Hisaishi',name:'Howl s Moving Castle',mood:'Hopeful',h:false,meter:3,desc:'A bright, flowing piece in 3 beats per bar. Follow the finger numbers and keep a gentle, even pulse.',
 slideOrder:['right1','right2','both3','both4','both5','both6','both7','both8','right9','right10'],
 combinedSlides:{
   both3:{sequence:[{key:'nd3_0',hand:'left'},{key:'nd3_1',hand:'right'},{key:'nd3_2',hand:'left'},{key:'nd3_3',hand:'right'}]},
@@ -500,7 +500,7 @@ nd8_4:[{n:'D5',d:1,f:1}],
 notes9:[{n:'C5',d:1,f:3},{n:'Bb4',d:1,f:2},{n:'C5',d:1,f:3},{n:'D5',d:1,f:4},{n:'C5',d:1,f:3},{n:'G4',d:1,f:1}],
 notes10:[{n:'A4',d:1,f:5},{n:'C4',d:0.5,f:1},{n:'D4',d:0.5,f:2},{n:'G4',d:0.5,f:4},{n:'A4',d:0.5,f:5},{n:'F#4',d:3,f:3}],
 xp:60},
-{id:'beauty_be_me',composer:'Composer unknown',name:'Beauty Be Me',mood:'Melancholic',h:false,meter:4,desc:'A gentle piece in A minor with 4 beats per bar. Follow the finger numbers and keep a calm, even pulse.',
+{id:'Believer',composer:'Imagine Dragons',name:'Believer',mood:'Melancholic',h:false,meter:4,desc:'A gentle piece in A minor with 4 beats per bar. Follow the finger numbers and keep a calm, even pulse.',
 slideOrder:['both1','both2','both3','both4'],
 combinedSlides:{
   both1:{sequence:[{key:'bb1_0',hand:'right'},{key:'bb1_1',hand:'left'},{key:'bb1_2',hand:'right'},{key:'bb1_3',hand:'left'},{key:'bb1_4',hand:'right'},{key:'bb1_5',hand:'left'},{key:'bb1_6',hand:'right'}]},
@@ -2303,7 +2303,7 @@ function setupFrameFit(){
 // no install window, so the button shows the two taps instead. Hidden when already installed.
 var installPrompt=null;
 function appIsInstalled(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}
-function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='Macintel'&&navigator.maxTouchPoints>1);}
 function showInstallTip(html){document.getElementById('installTipText').innerHTML=html;document.getElementById('installTip').hidden=false;}
 function installApp(){
   if(installPrompt){
