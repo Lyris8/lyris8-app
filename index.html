@@ -1979,8 +1979,11 @@ function listenProcess(buf,sr,now){
   var sr2=sr/dec;
   for(i=n-1024;i<n;i++) rms+=y[i]*y[i];
   rms=Math.sqrt(rms/1024);
-  if(rms<L.noise*2) L.noise=Math.max(0.0008,L.noise*0.97+rms*0.03);   // learn the room's quiet level
-  var thr=Math.max(0.0035,L.noise*2.5);                              // quieter than this = silence
+  // Learn the room's quiet level: fast when it gets quieter, slowly when it gets louder.
+  // No fixed loudness: phone microphones are often 5-10 times quieter than computer ones.
+  if(rms<L.noise) L.noise=Math.max(0.00005,L.noise*0.85+rms*0.15);
+  else if(rms<L.noise*2) L.noise=L.noise*0.97+rms*0.03;
+  var thr=Math.max(0.0005,L.noise*2.5);                              // quieter than this = silence
   L.level=rms/thr;
   // The quietest recent moment (since the last accepted note) = "the sound a moment ago"
   var minRms=Infinity, ref=null, H=L.hist;
@@ -1989,7 +1992,7 @@ function listenProcess(buf,sr,now){
     if(q.rms<minRms) minRms=q.rms;
     if(now-q.t>=45&&q.t>=L.fluxAfter&&(!ref||q.rms<ref.rms)) ref=q;
   }
-  var onset=rms>thr&&minRms<Infinity&&rms>minRms*1.3+0.002&&rms>L.lastRms*1.02;
+  var onset=rms>thr&&minRms<Infinity&&rms>minRms*1.3+thr*0.57&&rms>L.lastRms*1.02;
   L.lastRms=rms;
   var slot=H.length<12?{y:new Float32Array(n)}:H.shift();
   slot.t=now; slot.rms=rms; slot.y.set(y); H.push(slot);
